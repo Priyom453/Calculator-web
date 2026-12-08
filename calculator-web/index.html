@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <section class="calc" aria-label="Calculator">
+    <header class="bar">
+      <div class="seg" role="group" aria-label="Angle unit">
+        <button data-angle="deg">Deg</button><button data-angle="rad" class="on">Rad</button>
+      </div>
+      <span class="grow"></span>
+      <button class="icon" id="panelBtn" title="History and steps" aria-label="History and steps">
+        <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg>
+      </button>
+      <button class="icon" id="theme" title="Light or dark" aria-label="Switch light or dark">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="fill"/></svg>
+      </button>
+    </header>
+    <nav class="modes" id="modes" aria-label="Mode"></nav>
+
+    <div id="pane-calc">
+
+    <div class="screen">
+      <input id="expr" autocomplete="off" spellcheck="false" aria-label="Expression" autofocus>
+      <button id="result" title="Copy result" aria-live="polite">0</button>
+      <div class="info"><span id="mem"></span><span id="bases"></span></div>
+    </div>
+
+    <div class="pad" id="pad">
+      <div class="sci" id="sci"></div>
+      <div class="main" id="keys"></div>
+    </div>
+    <button class="more" id="more">Scientific keys</button>
+    </div>
+
+    <div id="pane-graph" hidden>
+      <form id="gform">
+        <label class="fx c0">y₁ <input class="gexpr" value="sin(x)" spellcheck="false"></label>
+        <label class="fx c1">y₂ <input class="gexpr" placeholder="optional" spellcheck="false"></label>
+        <label class="fx c2">y₃ <input class="gexpr" placeholder="optional" spellcheck="false"></label>
+        <label>From <input id="ga" type="number" step="any" value="-10"></label>
+        <label>To <input id="gb" type="number" step="any" value="10"></label>
+        <button class="go">Draw graph</button>
+      </form>
+      <canvas id="canvas" aria-label="Graph"></canvas>
+      <p class="note" id="readout">Scroll to zoom, drag to move, point to read values.</p>
+    </div>
+
+    <div id="pane-tool" hidden></div>
+  </section>
+
+  <aside class="panel" id="panel">
+    <div class="seg tabs">
+      <button data-tab="history" class="on">History</button><button data-tab="steps">Steps</button>
+    </div>
+    <div id="history">
+      <ul id="list"></ul>
+      <p class="empty" id="empty">Your calculations will appear here. Tap one to use it again.</p>
+      <div class="row" id="histBtns"><button class="text" id="save">Save as file</button><button class="text" id="wipe">Clear history</button></div>
+    </div>
+    <div id="steps" hidden><p class="empty" id="stepsEmpty">Type an expression to see how it is read.</p><div id="tokens"></div><pre id="tree"></pre></div>
+  </aside>
+</main>
+<div id="toast" role="status"></div>
+<script src="calc.js"></script>
+<script src="bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
